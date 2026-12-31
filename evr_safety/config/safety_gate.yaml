@@ -1,0 +1,18 @@
+# Safety gate parameters. Timeouts are in REAL seconds (monotonic clock), not
+# simulation time: with a slow simulator (real-time factor < 1), use longer timeouts.
+safety_gate:
+  ros__parameters:
+    cmd_in_topic: cmd_vel_raw     # what the teleop / mission logic / Nav2 publish
+    cmd_out_topic: cmd_vel      # what the robot listens to
+    lidar_topic: /point_cloud
+    odom_topic: /odom
+    tf_parent: odom               # parent -> child transform to watch
+    tf_child: base_link
+    rate_hz: 20.0
+    lidar_timeout_s: 1.0          # real-time factor ~0.5: the cloud arrives at ~4 Hz real time
+    odom_timeout_s: 0.5
+    tf_timeout_s: 0.5
+    cmd_timeout_s: 0.5
+    max_linear: 0.5               # m/s (vx and vy)
+    max_angular: 1.0              # rad/s
+    log_dir: ~/evr_runs/safety

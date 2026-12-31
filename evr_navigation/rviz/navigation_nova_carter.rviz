@@ -1,0 +1,219 @@
+# RViz for the Nova Carter navigation run (Isaac Sim) : costmaps, plans and the 3D lidar cloud coloured by height.
+# Derived from navigation.rviz (same display classes, Nova Carter topics). Written without being opened in RViz:
+# if a display shows an error, fix its topic or QoS in the Displays panel and save the file again.
+#
+# Start it on the workstation, with simulated time (without it TF lookups fail on simulated time stamps):
+#   rviz2 -d <this file> --ros-args -p use_sim_time:=true
+#
+# Needs: navigation running (nav_nova_carter.sh), the gate, and /scan (scan_nova_carter.sh) for the local costmap.
+# Fixed Frame is map. If the 3D cloud or the scan does not show, switch Fixed Frame to odom (the map and both
+# costmaps are drawn in map either way).
+#
+# The RTAB-Map 3D map (/rtabmap/cloud_map) is NOT shown on purpose: in localization it would be assembled from
+# the whole 2.4 GB database on the 8 GB Jetson.
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: false
+    - Class: rviz_default_plugins/Map
+      Name: Map (RTAB-Map)
+      Enabled: true
+      Alpha: 0.7
+      Color Scheme: map
+      Draw Behind: true
+      Topic:
+        Depth: 1
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /rtabmap/map
+    - Class: rviz_default_plugins/Map
+      Name: Global costmap
+      Enabled: true
+      Alpha: 0.4
+      Color Scheme: costmap
+      Draw Behind: false
+      Topic:
+        Depth: 1
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /global_costmap/costmap
+    - Class: rviz_default_plugins/Map
+      Name: Local costmap
+      Enabled: true
+      Alpha: 0.8
+      Color Scheme: costmap
+      Draw Behind: false
+      Topic:
+        Depth: 1
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /local_costmap/costmap
+    - Class: rviz_default_plugins/Path
+      Name: Global plan
+      Enabled: true
+      Color: 0; 230; 90
+      Line Style: Billboards
+      Line Width: 0.06
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /plan
+    - Class: rviz_default_plugins/Path
+      Name: Local plan
+      Enabled: true
+      Color: 255; 140; 0
+      Line Style: Billboards
+      Line Width: 0.04
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /local_plan
+    - Class: rviz_default_plugins/Polygon
+      Name: Footprint
+      Enabled: true
+      Color: 25; 255; 0
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /local_costmap/published_footprint
+    - Class: rviz_default_plugins/LaserScan
+      Name: Scan 2D (obstacles seen by Nav2)
+      Enabled: true
+      Size (m): 0.06
+      Style: Flat Squares
+      Color: 255; 70; 70
+      Color Transformer: FlatColor
+      Decay Time: 0
+      Use Fixed Frame: true
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Best Effort
+        Value: /scan
+    - Class: rviz_default_plugins/PointCloud2
+      Name: 3D lidar (coloured by height)
+      Enabled: true
+      Alpha: 1
+      Autocompute Intensity Bounds: true
+      Autocompute Value Bounds:
+        Max Value: 3
+        Min Value: -0.2
+        Value: false
+      Axis: Z
+      Color Transformer: AxisColor
+      Decay Time: 1.5
+      Invert Rainbow: false
+      Position Transformer: XYZ
+      Selectable: false
+      Size (m): 0.03
+      Style: Flat Squares
+      Use Fixed Frame: true
+      Use rainbow: true
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Best Effort
+        Value: /front_3d_lidar/lidar_points
+    - Class: rviz_default_plugins/Image
+      Name: Camera (left)
+      # Off by default: images are heavy for the Wi-Fi link. Tick it to test.
+      Enabled: false
+      Topic:
+        Depth: 1
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Best Effort
+        Value: /front_stereo_camera/left/image_raw
+    - Class: rviz_default_plugins/TF
+      Name: TF
+      Enabled: true
+      Show Names: false
+      Show Axes: true
+      Show Arrows: false
+      Marker Scale: 0.6
+      Frames:
+        All Enabled: false
+        map:
+          Value: true
+        odom:
+          Value: true
+        base_link:
+          Value: true
+  Global Options:
+    Background Color: 18; 20; 28
+    Fixed Frame: map
+    Frame Rate: 30
+  Tools:
+    - Class: rviz_default_plugins/Interact
+      Hide Inactive Objects: true
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+    - Class: rviz_default_plugins/FocusCamera
+    - Class: rviz_default_plugins/Measure
+      Line color: 128; 128; 0
+    - Class: rviz_default_plugins/SetInitialPose
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /initialpose
+    - Class: rviz_default_plugins/SetGoal
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /goal_pose
+    - Class: rviz_default_plugins/PublishPoint
+      Single click: true
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /clicked_point
+  Value: true
+  Views:
+    # 3D view that follows the robot. Saved view "Top down" for the flat 2D look.
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Name: Current View
+      Distance: 12
+      Pitch: 0.85
+      Yaw: 3.6
+      Focal Point:
+        X: 0
+        Y: 0
+        Z: 0
+      Target Frame: base_link
+      Value: Orbit (rviz)
+    Saved:
+      - Class: rviz_default_plugins/TopDownOrtho
+        Name: Top down
+        Scale: 40
+        Target Frame: base_link
+        Value: TopDownOrtho (rviz_default_plugins)
+Window Geometry:
+  Displays:
+    collapsed: false
+  Height: 900
+  Width: 1400

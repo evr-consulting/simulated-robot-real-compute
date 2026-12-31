@@ -1,0 +1,11 @@
+# Pose of the robot in the `map` frame of the database, sent once to RTAB-Map at startup
+# (topic /rtabmap/initialpose). Without it RTAB-Map starts from an arbitrary pose, which gives a
+# wrong map->odom (measured: (5.7, 8.68) instead of ~(0, 0)).
+# Edit x, y, yaw to the REAL position of the robot in the simulator when you start.
+# Run 1 (full map) started at the map origin, so 0 0 0 is right if the robot is at its start pose.
+enabled: true
+frame_id: map
+x: 0.0
+y: 0.0
+yaw: 0.0        # radians
+delay_s: 10.0   # wait for RTAB-Map to be up before sending

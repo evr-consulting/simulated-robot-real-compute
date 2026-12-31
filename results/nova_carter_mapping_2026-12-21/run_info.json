@@ -1,0 +1,16 @@
+{
+  "run_label": "nova_carter_map",
+  "started": "2026-12-21T21:39:34",
+  "ended": "2026-12-21T22:15:36",
+  "duration_s": 2162.2,
+  "map_received": true,
+  "map_updates_received": 128,
+  "rtabmap_args": "--delete_db_on_start --Reg/Strategy 1 --Reg/Force3DoF true --Optimizer/Slam2D true --Icp/PointToPlane true --Icp/MaxCorrespondenceDistance 0.5 --RGBD/NeighborLinkRefining true --Grid/Sensor 0 --Grid/RangeMax 15 --Grid/MaxObstacleHeight 1.5 --Rtabmap/DetectionRate 1 --Icp/VoxelSize 0.05 --Grid/RayTracing true --Grid/NoiseFilteringRadius 0.1 --Grid/NoiseFilteringMinNeighbors 3",
+  "database_path": "~/evr_runs/nova_carter_map_20261221_213933/rtabmap.db",
+  "width": 456,
+  "height": 659,
+  "resolution_m": 0.05000000074505806,
+  "occupied_cells": 9401,
+  "free_cells": 238584,
+  "unknown_cells": 52519
+}
