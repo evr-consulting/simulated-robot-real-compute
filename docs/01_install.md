@@ -7,7 +7,7 @@ sudo apt install ros-jazzy-rtabmap-ros ros-jazzy-navigation2 ros-jazzy-rviz2 \
   ros-jazzy-teleop-twist-keyboard ros-jazzy-pointcloud-to-laserscan ros-jazzy-ament-cmake-gtest \
   python3-colcon-common-extensions build-essential cmake python3-numpy python3-matplotlib
 mkdir -p ~/ws/src && cd ~/ws/src
-git clone --depth 1 https://github.com/Micko8/simulated-robot-real-compute.git
+git clone --depth 1 https://github.com/evr-consulting/simulated-robot-real-compute.git
 cd ~/ws && colcon build --packages-select evr_safety evr_navigation evr_bringup   # the safety gate is C++: a few minutes the first time
 source install/setup.bash
 ```
